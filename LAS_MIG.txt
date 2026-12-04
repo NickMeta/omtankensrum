@@ -101,20 +101,14 @@ och ta bort raderna "Introduktionspris" i tjanster.html samt stycket
 "Om priserna".
 
 
-BILDERNA AR PLATSHALLARE
-------------------------
+BILDERNA
+--------
 
-bilder/rummet.jpg och bilder/maria.jpg ar INTE Maria och INTE
-Nytorgsgatan 24. De visar tonen som ska fotograferas. Byt ut dem mot
-riktiga foton innan sidan lanseras skarpt - samma filnamn, sa
-behover ingenting annat andras.
+bilder/rummet.jpg och bilder/maria.jpg ar de riktiga bilderna (december
+2026). Byt dem med samma filnamn och matt sa behover ingenting annat andras.
 
    rummet.jpg   liggande, 1200 x 1020 px
    maria.jpg    staende, 840 x 1008 px
-
-Byt ocksa bilder/og-bild.jpg om du vill ha ett foto i stallet for
-logotypen nar nagon delar lanken pa Facebook.
-
 
 ANNAT SOM BOR FYLLAS I FORE LANSERING
 -------------------------------------

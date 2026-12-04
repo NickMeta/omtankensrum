@@ -200,7 +200,7 @@ p:last-child { margin-bottom: 0; }
 .ommig { display: grid; gap: clamp(28px, 5vw, 56px); align-items: center; }
 @media (min-width: 900px) { .ommig { grid-template-columns: 420px 1fr; } }
 .ommig__bild { border-radius: 16px; overflow: hidden; background: var(--kant); aspect-ratio: 4 / 4.8; }
-.ommig__bild img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.ommig__bild img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .marker { display: flex; flex-wrap: wrap; gap: 9px; }
 .marker span { padding: 8px 16px; border-radius: 999px; background: var(--ljung); color: var(--djup); font-size: .9rem; }
 
@@ -304,6 +304,11 @@ p:last-child { margin-bottom: 0; }
 .villkor dl { margin: 0 0 20px; display: grid; gap: 16px; }
 .villkor dt { font-weight: 600; color: var(--djup); }
 .villkor dd { margin: 3px 0 0; max-width: 64ch; }
+
+.villkor .punkter { margin: 0; padding-left: 1.2em; display: grid; gap: 12px; max-width: 70ch; }
+.villkor .punkter li { padding-left: 4px; }
+.villkor .punkter li::marker { color: var(--kastanj); }
+.villkor .punkter strong { color: var(--djup); font-weight: 600; }
 
 /* ---------------------------------------------------------- sidfot */
 .sidfot { background: var(--mork); color: var(--mork-text); padding: 56px 0 40px; }
