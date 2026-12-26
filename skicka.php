@@ -5,8 +5,8 @@
 
    ANDRA HAR OM DET BEHOVS
    ----------------------- */
-$MOTTAGARE = 'omtankensrum@gmail.com';   // dit forfragningarna skickas
-$AVSANDARE = 'webb@omtankensrum.se';     // maste ligga pa den egna doman
+$MOTTAGARE = 'info@omtankensrum.se';   // dit forfragningarna skickas
+$AVSANDARE = 'info@omtankensrum.se';     // maste ligga pa den egna doman
 /* ----------------------------------------------------------------- */
 
 function falt($namn) {

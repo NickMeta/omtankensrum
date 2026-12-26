@@ -310,6 +310,12 @@ p:last-child { margin-bottom: 0; }
 .villkor .punkter li::marker { color: var(--kastanj); }
 .villkor .punkter strong { color: var(--djup); font-weight: 600; }
 
+.innehall__rubrik { margin: 18px 12px 6px; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--kastanj); }
+.innehall__rubrik:first-child { margin-top: 0; }
+.del { scroll-margin-top: 100px; }
+.del + .del { margin-top: 24px; padding-top: 48px; border-top: 1px solid var(--kant); }
+.del__rubrik { font-size: clamp(2rem, 5vw, 2.6rem); margin-bottom: 8px; }
+
 /* ---------------------------------------------------------- sidfot */
 .sidfot { background: var(--mork); color: var(--mork-text); padding: 56px 0 40px; }
 .sidfot a { color: var(--mork-text); text-decoration: none; }

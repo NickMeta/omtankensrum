@@ -74,12 +74,12 @@ webbplatsen - precis det som integritetspolicyn lovar.
 
 Overst i skicka.php star tva adresser:
 
-   $MOTTAGARE = 'omtankensrum@gmail.com';   dit forfragningarna gar
-   $AVSANDARE = 'webb@omtankensrum.se';     avsandare
+   $MOTTAGARE = 'info@omtankensrum.se';   dit forfragningarna gar
+   $AVSANDARE = 'info@omtankensrum.se';     avsandare
 
 Avsandaradressen MASTE ligga pa den egna domanen, annars stoppas
-mejlen som skrap. Skapa darfor e-postkontot webb@omtankensrum.se i
-Loopias kundzon innan lansering. Det behover aldrig lasas.
+mejlen som skrap. info@omtankensrum.se ligger hos Loopia och fungerar
+for bada.
 
 Kommer inga mejl fram: titta forst i skrappostmappen, kontrollera
 sedan att kontot ovan finns.
@@ -115,8 +115,6 @@ ANNAT SOM BOR FYLLAS I FORE LANSERING
 
    - Organisationsnumret. Star som [ORGANISATIONSNUMMER] i
      villkor.html, under Personuppgifter.
-   - Postnumret 116 40 i sidfoten ar gissat utifran Nytorgsgatan 24.
-     Kontrollera det.
    - Instagram-lanken i sidfoten pekar pa instagram.com/omtankens_rum.
      Stammer kontonamnet?
    - Bekrafta med Maria att AromaTouch ska ligga kvar som "kommer
