@@ -59,3 +59,14 @@ jobs:
             echo "Innehåll på Loopia efter:"
             lftp -c "$installningar; $oppna; cd $MAPP; cls -la"
           fi
+
+      - name: Svarar sidan?
+        if: steps.inloggning.outputs.finns == 'ja'
+        run: |
+          getent hosts omtankensrum.se www.omtankensrum.se || true
+          for bas in http://omtankensrum.se https://omtankensrum.se https://www.omtankensrum.se; do
+            for sida in / /tjanster.html /boka.html /villkor.html /tack.html /css/stil.css /bilder/maria.jpg /robots.txt /finns-inte /skicka.php; do
+              svar=$(curl -s -m 10 -o /tmp/svar -w '%{http_code} %{size_download} %{redirect_url}' "$bas$sida" || true)
+              echo "$bas$sida: $svar $(grep -aom1 '<title>[^<]*' /tmp/svar 2>/dev/null || true)"
+            done
+          done
