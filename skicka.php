@@ -79,7 +79,7 @@ http_response_code(422);
 <title>Kontrollera formuläret — Omtankens Rum</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/stil.css?v=2">
+<link rel="stylesheet" href="css/stil.css?v=3">
 </head>
 <body>
 <header class="sidhuvud">
