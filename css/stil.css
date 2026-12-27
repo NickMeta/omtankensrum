@@ -81,7 +81,7 @@ p { margin: 0 0 1.1em; }
 p:last-child { margin-bottom: 0; }
 
 .omslut { width: 100%; max-width: var(--sidbredd); margin: 0 auto; padding: 0 var(--gutter); }
-.sektion { padding: clamp(56px, 9vw, 96px) 0; }
+.sektion { padding-block: clamp(56px, 9vw, 96px); }
 .sektion--ljung { background: var(--ljung); }
 .sektion--linne { background: var(--linne); }
 
