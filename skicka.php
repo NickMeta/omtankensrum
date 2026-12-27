@@ -54,7 +54,7 @@ if (!$fel) {
           . "-- \nSkickad " . date('Y-m-d H:i') . " via formuläret på omtankensrum.se\n";
 
     $rubriker = "From: Omtankens Rum <$AVSANDARE>\r\n"
-              . 'Reply-To: ' . rad($namn) . ' <' . rad($epost) . ">\r\n"
+              . 'Reply-To: ' . rad($epost) . "\r\n"
               . "Content-Type: text/plain; charset=UTF-8\r\n"
               . "MIME-Version: 1.0\r\n";
 
@@ -65,7 +65,7 @@ if (!$fel) {
         header('Location: tack.html', true, 303);
         exit;
     }
-    $fel[] = 'Meddelandet kunde inte skickas just nu. Ring eller sms:a 073-610 80 74 '
+    $fel[] = 'Meddelandet kunde inte skickas just nu. Skicka ett sms till 073-610 80 74 '
            . 'så löser vi det.';
 }
 

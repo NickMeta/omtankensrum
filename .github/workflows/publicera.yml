@@ -1,0 +1,61 @@
+name: Publicera till Loopia
+
+# Varje ändring på main publiceras på omtankensrum.se.
+# Kräver två hemligheter i repot: LOOPIA_FTP_USER och LOOPIA_FTP_PASS.
+# Saknas de hoppas publiceringen över.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      lage:
+        description: "kontrollera visar bara vad som ligger på Loopia, publicera laddar upp"
+        type: choice
+        options: [kontrollera, publicera]
+        default: kontrollera
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loopia
+
+jobs:
+  publicera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USER: ${{ secrets.LOOPIA_FTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.LOOPIA_FTP_PASS }}
+      LAGE: ${{ inputs.lage || 'publicera' }}
+      MAPP: /omtankensrum.se/public_html
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bygg den skarpa versionen
+        run: ./verktyg/bygg-skarp.sh "$RUNNER_TEMP/skarp"
+
+      - name: Finns inloggningen?
+        id: inloggning
+        run: |
+          if [ -n "$FTP_USER" ] && [ -n "$LFTP_PASSWORD" ]; then
+            echo "finns=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Loopia-inloggningen saknas, så inget publiceras."
+          fi
+
+      - name: Kontakta Loopia
+        if: steps.inloggning.outputs.finns == 'ja'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          installningar="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set net:max-retries 3; set net:timeout 20; set cmd:fail-exit true"
+          oppna="open --env-password -u $FTP_USER ftp://ftpcluster.loopia.se"
+          echo "Innehåll på Loopia före:"
+          lftp -c "$installningar; $oppna; cd $MAPP; cls -la"
+          if [ "$LAGE" = publicera ]; then
+            # Inget raderas på servern. Filer med samma namn ersätts.
+            lftp -c "$installningar; $oppna; cd $MAPP; mirror -R --verbose=1 --overwrite --no-perms $RUNNER_TEMP/skarp ."
+            echo "Innehåll på Loopia efter:"
+            lftp -c "$installningar; $oppna; cd $MAPP; cls -la"
+          fi

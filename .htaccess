@@ -1,0 +1,5 @@
+# Omtankens Rum - serverinställningar på Loopia.
+# https tvingas med "Tvinga SSL" i Loopia Kundzon, inte här.
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
