@@ -24,6 +24,8 @@ PRISER
 BILDER
   bilder/rummet.jpg  1200 x 1020 px
   bilder/maria.jpg   840 x 1008 px
+  bilder/signatur/   visas i Marias mejlsignatur. Byt inte namn och ta inte bort,
+                     då försvinner bilden även i mejl som redan är skickade.
 
 STATISTIK
   Saknas medvetet. Läggs något till måste integritetspolicyn uppdateras.

@@ -1,0 +1,4 @@
+# Bilden används bara i Marias mejlsignatur och ska inte synas i Google.
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex"
+</IfModule>
