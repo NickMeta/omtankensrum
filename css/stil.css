@@ -334,3 +334,10 @@ p:last-child { margin-bottom: 0; }
   background: var(--plommon); color: #fff; padding: 12px 20px; border-radius: 0 0 8px 0;
 }
 .hoppa:focus { left: 0; color: #fff; }
+
+/* Site by Nordic Light */
+.nlc-site{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;color:inherit;opacity:.82;transition:opacity .2s}
+.nlc-site img{display:block;width:24px;height:24px;transition:transform .25s}
+.nlc-site:hover{opacity:1}.nlc-site:hover img{transform:scale(1.12)}.nlc-site:active img{transform:scale(.94)}
+.nlc-site:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.nlc-site img{transition:none}}
